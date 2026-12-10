@@ -94,6 +94,8 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 .section { padding-block: var(--sec-y); position: relative; }
+/* 고정 헤더 높이만큼 앵커 이동 여지를 둔다 */
+section[id] { scroll-margin-top: 84px; }
 .section-alt {
   background:
     radial-gradient(120% 80% at 80% 0%, rgba(200, 200, 203, 0.05), transparent 60%),
