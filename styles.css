@@ -241,6 +241,27 @@ h1, h2 { text-wrap: balance; }
   background-size: 25% 100%;
   opacity: 0.5;
   pointer-events: none;
+  z-index: 1;
+}
+
+/* 히어로 배경 — 스튜디오 촬영 분위기의 스톡 이미지를 어둡게 깔아 깊이를 준다 */
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 68% 42%;
+  opacity: 0.5;
+  filter: saturate(0.72) contrast(1.04) brightness(0.66);
+}
+.hero-bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, var(--ink) 6%, rgba(20, 20, 22, 0.9) 44%, rgba(20, 20, 22, 0.25) 100%),
+    linear-gradient(to top, var(--ink) 2%, transparent 46%);
 }
 .hero-frame {
   position: absolute; inset: clamp(14px, 2.2vw, 34px);
@@ -404,18 +425,102 @@ h1, h2 { text-wrap: balance; }
 /* ---------- 9. Fields ---------- */
 .field-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--line-soft);
   border: 1px solid var(--line-soft);
 }
 .field-card {
   background: var(--ink);
-  padding: clamp(28px, 3.4vw, 42px);
+  display: flex;
+  flex-direction: column;
   transition: background 0.35s var(--ease);
   position: relative;
 }
 .field-card:hover { background: var(--ink-3); }
+.field-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0f0f11;
+}
+.field-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  filter: saturate(0.72) contrast(1.05) brightness(0.82);
+  transition: transform 0.9s var(--ease), filter 0.5s;
+}
+.field-card:hover .field-media img {
+  transform: scale(1.035);
+  filter: saturate(0.95) contrast(1.05) brightness(0.94);
+}
+.field-media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(20, 20, 22, 0.72), transparent 52%);
+  pointer-events: none;
+}
+.field-body {
+  padding: clamp(22px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* 다섯 분야 옆을 채우는 안내 타일 */
+.field-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  padding: clamp(24px, 2.8vw, 34px);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(179, 45, 45, 0.26), transparent 62%),
+    var(--ink-3);
+  border-top: 2px solid rgba(179, 45, 45, 0.6);
+}
+.field-cta-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+.field-cta-title {
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.52;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+.field-cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12px;
+  color: var(--paper-dim);
+  transition: color 0.2s;
+}
+.field-cta-link:hover { color: var(--paper); }
+.field-cta-link span { color: var(--accent); }
+
+.fields-note {
+  margin-top: 14px;
+  font-size: 10.5px;
+  line-height: 1.8;
+  color: var(--dim-2);
+}
+.fields-note a { color: var(--dim); border-bottom: 1px solid var(--line); }
+.fields-note a:hover { color: var(--paper); border-color: var(--accent); }
+
+@media (max-width: 1000px) {
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .field-grid { grid-template-columns: 1fr; }
+}
 .field-no {
   display: block;
   font-size: 11px;
@@ -444,6 +549,62 @@ h1, h2 { text-wrap: balance; }
 .field-card li::before {
   content: ""; position: absolute; left: 0; top: 0.95em;
   width: 5px; height: 1px; background: var(--accent);
+}
+
+/* ---------- 9b. Cinematic band ---------- */
+.band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(250px, 32vw, 410px);
+  overflow: hidden;
+  border-block: 1px solid var(--line-soft);
+  background: #0c0c0e;
+}
+.band-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  filter: grayscale(0.55) contrast(1.08) brightness(0.7);
+}
+.band-veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(14, 14, 16, 0.96) 6%, rgba(14, 14, 16, 0.5) 58%, rgba(14, 14, 16, 0.28) 100%),
+    linear-gradient(to right, rgba(14, 14, 16, 0.85), rgba(14, 14, 16, 0.1) 70%);
+}
+.band-inner {
+  position: relative; z-index: 2;
+  padding-block: clamp(32px, 4.6vw, 60px);
+}
+.band-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.band-line {
+  font-family: var(--serif);
+  font-size: clamp(21px, 3vw, 38px);
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+.band-credit {
+  margin-top: 18px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--dim-2);
+}
+
+@supports (background: color-mix(in srgb, red, blue)) {
+  .band-veil {
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--ink) 96%, transparent) 6%, color-mix(in srgb, var(--ink) 50%, transparent) 58%, color-mix(in srgb, var(--ink) 28%, transparent) 100%),
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 85%, transparent), transparent 70%);
+  }
 }
 
 /* ---------- 10. Work ---------- */
@@ -734,6 +895,37 @@ h1, h2 { text-wrap: balance; }
 }
 
 /* ---------- 11. Process ---------- */
+.process-visual {
+  position: relative;
+  margin: 0 0 clamp(24px, 3.4vw, 38px);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+  background: #0f0f11;
+}
+.process-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.62) contrast(1.06) brightness(0.82);
+}
+.process-visual figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 26px clamp(16px, 2.4vw, 26px) 16px;
+  font-size: 11px;
+  color: var(--paper-dim);
+  background: linear-gradient(to top, rgba(12, 12, 14, 0.88), transparent);
+}
+.process-visual figcaption span {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
 .process {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1222,8 +1414,11 @@ h1, h2 { text-wrap: balance; }
 .footer-info p { font-size: 11.5px; color: var(--dim); line-height: 1.9; }
 .footer-info a { border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 .footer-info a:hover { border-color: var(--dim); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
+.footer-links span { color: var(--dim-2); }
 .footer-end { text-align: right; }
 .footer-end p { font-size: 10.5px; color: var(--dim-2); }
+.footer-credit { margin-top: 6px; font-size: 9.5px; letter-spacing: 0.04em; }
 
 /* ---------- 16. Reveal ---------- */
 .reveal {
@@ -1308,7 +1503,8 @@ h1, h2 { text-wrap: balance; }
   .footer-inner { grid-template-columns: 1fr; gap: 22px; }
   .credit-list li { grid-template-columns: 56px 1fr; }
   .scroll-hint { display: none; }
-  .field-card { padding: 24px 20px; }
+  .field-card { padding: 0; }
+  .field-body { padding: 22px 20px; }
 }
 
 /* 아주 좁은 화면(폴드 커버·소형폰) */
@@ -1386,8 +1582,16 @@ h1, h2 { text-wrap: balance; }
 
   /* --- 제작 분야 --- */
   .field-grid { grid-template-columns: 1fr; }
-  .field-card { padding: 20px 17px; }
+  .field-card { padding: 0; }
+  .field-body { padding: 20px 17px; }
   .field-no { margin-bottom: 12px; }
+  .field-cta { padding: 22px 17px; gap: 20px; }
+  .fields-note { font-size: 10px; }
+  .band { min-height: 240px; }
+  .band-line { font-size: 21px; }
+  .band-credit { margin-top: 12px; }
+  .process-visual figcaption { padding: 22px 14px 12px; font-size: 10px; gap: 8px; }
+  .footer-credit { margin-top: 8px; }
   .field-card h3 { font-size: 17.5px; margin-bottom: 9px; }
   .field-card p { font-size: 12.5px; margin-bottom: 14px; }
   .field-card li { font-size: 11.5px; line-height: 1.9; }

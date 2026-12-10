@@ -13,7 +13,8 @@
 | `index.html` | 전체 페이지 (한 페이지 구성) |
 | `styles.css` | 디자인·반응형 |
 | `script.js` | 헤더, 모바일 메뉴, 스크롤 등장, 문의 폼, 유튜브 임베드 |
-| `assets/` | 로고, OG 이미지, 작품 스틸, 현장 사진 |
+| `assets/` | 로고, OG 이미지, 작품 스틸, 현장 사진, 분위기용 스톡 사진(`assets/stock/`) |
+| `STOCK-LICENSES.md` | 스톡 사진 출처·라이선스(Pexels 무료)·크롭 규격 |
 | `robots.txt` | 검색 로봇 정책 + 사이트맵 위치 |
 | `sitemap.xml` | 사이트맵 (구글·네이버 제출용) |
 | `.nojekyll` | Jekyll 처리 없이 파일을 그대로 배포 |
@@ -31,6 +32,12 @@ canonical·OG·JSON-LD·sitemap의 절대 URL은 모두 `https://bplusfactory.gi
 
 - IndexNow 알림 예시: `curl "https://api.indexnow.org/indexnow?url=https://bplusfactory.github.io/&key=37aa629b2376ef61f435407cf4e9b31d"`
 - 구글 서치 콘솔·네이버 서치어드바이저에 사이트를 등록하고 `sitemap.xml`을 제출하면 수집이 빨라집니다.
+
+## 스톡 사진
+
+분위기용 사진은 Pexels 무료 라이선스(상업적 이용 가능·출처 표기 불필요) 사진을 웹용으로 크롭해 사용했습니다.
+파일별 원본 페이지와 라이선스는 `STOCK-LICENSES.md`에 정리되어 있습니다.
+스톡 사진은 실제 작업·현장으로 소개하지 않으며, 페이지에도 안내 문구를 표기합니다.
 
 ## 참고
 
