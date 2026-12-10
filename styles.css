@@ -475,8 +475,8 @@ h1, h2 { text-wrap: balance; }
 .field-cta {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 26px;
+  justify-content: flex-start;
+  gap: 16px;
   padding: clamp(24px, 2.8vw, 34px);
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(179, 45, 45, 0.26), transparent 62%),
@@ -506,6 +506,7 @@ h1, h2 { text-wrap: balance; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--line-soft);
   font-size: 12px;
